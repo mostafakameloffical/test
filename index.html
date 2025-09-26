@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Embed Generator</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 10px; }
+    button { padding: 10px 15px; margin-top: 10px; cursor: pointer; }
+    iframe { margin-top: 20px; display: block; }
+  </style>
+</head>
+<body>
+  <h2>YouTube Iframe Generator</h2>
+  <p>Paste YouTube link:</p>
+  <input type="text" id="youtubeLink" placeholder="https://www.youtube.com/watch?v=VIDEO_ID">
+  <button onclick="generateEmbed()">Generate</button>
+
+  <p>Iframe Code:</p>
+  <textarea id="iframeCode" rows="4" readonly></textarea>
+
+  <div id="preview"></div>
+
+  <script>
+    function generateEmbed() {
+      const link = document.getElementById("youtubeLink").value.trim();
+      const videoIdMatch = link.match(/(?:v=|\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (!videoIdMatch) {
+        alert("Invalid YouTube link");
+        return;
+      }
+      const videoId = videoIdMatch[1];
+      const embedCode = `<iframe width="560" height="315"
+src="https://www.youtube.com/embed/${videoId}"
+title="YouTube video player" frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen></iframe>`;
+      
+      document.getElementById("iframeCode").value = embedCode;
+      document.getElementById("preview").innerHTML = embedCode;
+    }
+  </script>
+</body>
+</html>
